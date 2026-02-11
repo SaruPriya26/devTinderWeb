@@ -14,7 +14,7 @@ const Login = () => {
 	const handleLogin = async () => {
 		try {
 			const res = await axios.post(
-				BASE_URL + "login",
+				BASE_URL + "/login",
 				{
 					emailID: emailId,
 					password: password,
@@ -26,6 +26,9 @@ const Login = () => {
 			dispatch(addUser(res.data));
 			return navigate("/");
 		} catch (err) {
+			if (err.status === 401) {
+				navigate("/login");
+			}
 			console.log(err.message);
 		}
 	};
