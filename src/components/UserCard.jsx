@@ -1,21 +1,50 @@
+import axios from "axios";
+import { BASE_URL } from "../utils/constants";
+import { useDispatch } from "react-redux";
+import { removeFeed } from "../utils/feedSlice";
+
 const UserCard = ({ user }) => {
+	const dispatch = useDispatch();
+	const { _id, firstName, lastName, age, gender, photoUrl, about } = user;
+
+	const sendRequest = async (status, id) => {
+		try {
+			const res = await axios.post(
+				BASE_URL + "/request/send/" + status + "/" + id,
+				{},
+				{ withCredentials: true },
+			);
+			if (res.status === 200) {
+				dispatch(removeFeed(id));
+			}
+		} catch (err) {
+			console.log(err);
+		}
+	};
 	return (
-		<div className="card bg-base-100 w-96 shadow-sm">
+		<div className="card bg-neutral bg-base-100 w-96 shadow-sm">
 			<figure>
-				<img
-					src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp"
-					alt="Shoes"
-				/>
+				<img src={photoUrl} alt="Shoes" />
 			</figure>
 			<div className="card-body">
-				<h2 className="card-title">{user.firstName + " " + user.lastName}</h2>
+				<h2 className="card-title">{firstName + " " + lastName}</h2>
 				<p>
-					A card component has a figure, a body part, and inside body there are
-					title and actions parts
+					{age} {gender}
 				</p>
-				<div className="card-actions justify-end">
-					<button className="btn btn-primary">Ignore</button>
-					<button className="btn btn-primary">Interested</button>
+				<p>{about}</p>
+				<div className="card-actions justify-center mt-3">
+					<button
+						className="btn btn-primary"
+						onClick={() => sendRequest("ignored", _id)}
+					>
+						Ignore
+					</button>
+					<button
+						className="btn btn-primary"
+						onClick={() => sendRequest("interested", _id)}
+					>
+						Interested
+					</button>
 				</div>
 			</div>
 		</div>

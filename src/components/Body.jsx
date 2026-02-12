@@ -24,9 +24,9 @@ const Body = () => {
 	useEffect(() => {
 		fetchUser();
 	}, []);
-	
+
 	return (
-		<div>
+		<div data-theme="dark">
 			<NavBar />
 			<Outlet />
 			<Footer />
